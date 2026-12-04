@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skwosch-Frösche Marburg e.V. – Squash in Marburg</title>
+  <meta name="description" content="Skwosch-Frösche Marburg e.V.: Squash seit 1984. Aktuelle Spieltermine, Ergebnisse, Tabellen, Box League, Open Squash, Vereinsinformationen und Kontakt.">
+  <meta name="theme-color" content="#14532d">
+  <link rel="canonical" href="https://rpahl.github.io/skwosch-froesche/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:title" content="Skwosch-Frösche Marburg e.V.">
+  <meta property="og:description" content="Squash in Marburg seit 1984: Liga-Termine, Ergebnisse, Tabellen, Box League und Open Squash.">
+  <meta property="og:url" content="https://rpahl.github.io/skwosch-froesche/">
+  <link rel="icon" href="img/icon.png" type="image/png">
+  <link rel="stylesheet" href="assets/style.css">
+  <noscript><style>.loading { display: none; }</style></noscript>
+  <script src="assets/app.js" defer></script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SportsClub",
+      "name": "Skwosch-Frösche Marburg e.V.",
+      "url": "https://rpahl.github.io/skwosch-froesche/",
+      "email": "skwosch.froesche.ev@gmail.com",
+      "foundingDate": "1984-04-29",
+      "sport": "Squash",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Willy-Mock-Straße 2",
+        "postalCode": "35037",
+        "addressLocality": "Marburg",
+        "addressCountry": "DE"
+      },
+      "sameAs": [
+        "https://de.wikipedia.org/wiki/Skwosch-Fr%C3%B6sche_Marburg",
+        "https://www.instagram.com/skwoschfroesche_mr/",
+        "https://www.squash-liga.com/skwosch-froesche-marburg/kader.html"
+      ]
+    }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./" aria-label="Startseite Skwosch-Frösche Marburg">
+        <img src="img/icon.png" alt="" width="48" height="48">
+        <span class="brand-text">
+          <strong>Skwosch-Frösche</strong>
+          <small>Marburg e.V.</small>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Hauptnavigation">
+        <a href="#aktuelles">News</a>
+        <a href="#liga">Liga</a>
+        <a href="#boxleague">Box League</a>
+        <a href="#opensquash">Open Squash</a>
+        <a href="#verein">Verein</a>
+        <a href="#jugend">Jugend</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="banner">
+    <img src="img/banner.jpg" alt="Squashspielerinnen und -spieler der Skwosch-Frösche vor der MOVE-Sportwelt in Marburg" width="1174" height="118">
+  </div>
+
+  <noscript>
+    <div class="wrap no-script">
+      <p>Für die automatisch aktualisierten Tabellen und Ergebnisse wird JavaScript benötigt. Die Daten findest du auch direkt bei <a href="https://www.squash-liga.com/skwosch-froesche-marburg/kader.html" rel="noopener">Squash-Liga</a> und <a href="https://app.squashlevels.com/box?boxid=6952" rel="noopener">SquashLevels</a>.</p>
+    </div>
+  </noscript>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">Squash in Marburg · seit 1984</p>
+          <h1>Skwosch-Frösche Marburg</h1>
+          <p class="lead">Traditionsverein aus Marburg für Jung und Alt.</p>
+          <div class="hero-actions">
+            <a class="button button-ghost" href="#opensquash">Squash ausprobieren</a>
+            <a class="button button-ghost" href="#jugend">Squash für Kinder</a>
+          </div>
+        </div>
+        <div class="hero-logo">
+          <img src="img/logo.png" alt="Logo der Skwosch-Frösche Marburg: ein grüner Frosch mit Squaschläger" width="240" height="384">
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="aktuelles">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">News</p>
+            <h2>Was gerade läuft</h2>
+          </div>
+          <p class="section-note">Neuigkeiten aus Verein und Liga.</p>
+        </div>
+        <div id="news-list" class="news-grid" aria-live="polite">
+          <p class="loading">Neuigkeiten werden geladen …</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tinted" id="liga">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Ligabetrieb</p>
+            <h2>Mannschaften, Termine &amp; Ergebnisse</h2>
+          </div>
+          <p class="section-note">Zur Ligaseite: <a href="https://www.squash-liga.com/hessen/" rel="noopener">squash-liga.com/hessen</a></p>
+        </div>
+
+        <div id="teams" class="team-grid" aria-live="polite">
+          <p class="loading">Mannschaften werden geladen …</p>
+        </div>
+
+        <div class="table-grid">
+          <article class="panel">
+            <h3>Kommende Spieltage</h3>
+            <div id="fixtures-upcoming" class="table-scroll" aria-live="polite">
+              <p class="loading">Termine werden geladen …</p>
+            </div>
+          </article>
+          <article class="panel">
+            <h3>Letzte Ergebnisse</h3>
+            <div id="fixtures-results" class="table-scroll" aria-live="polite">
+              <p class="loading">Ergebnisse werden geladen …</p>
+            </div>
+          </article>
+        </div>
+
+        <p class="updated" id="league-updated"></p>
+      </div>
+    </section>
+
+    <section class="section" id="boxleague">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Hobbyliga</p>
+            <h2>Box League</h2>
+          </div>
+          <p class="section-note"><a href="https://app.squashlevels.com/box?boxid=6952" rel="noopener">Box bei SquashLevels öffnen</a></p>
+        </div>
+
+        <div class="box-intro">
+          <div>
+            <p id="box-meta" class="box-meta">Zyklusdaten werden geladen …</p>
+            <p>Die Box League bietet regelmäßiges Spiel und Spaß mit etwa gleichstarken SpielpartnerInnen – unverbindlich und kostenlos. Innerhalb eines Zyklus spielt ihr in Boxen über mehrere Runden jede gegen jede. Am Ende eines Zyklus steigen die Erstplatzierten eine Box auf, die Letztplatzierten eine Box ab. Die Paarungen stehen hier und kommen per E-Mail. Pausieren und später wieder einsteigen ist jederzeit möglich. Anmeldung oder Fragen: <a href="mailto:skwosch.froesche.ev@gmail.com">skwosch.froesche.ev@gmail.com</a>.</p>
+          </div>
+          <ul class="rules">
+            <li>Ein Ligazyklus dauert etwa 2–3 Monate.</li>
+            <li>Paarungen werden automatisch erstellt und per E-Mail verschickt.</li>
+            <li>Matches sind jederzeit bis zum Ende des Zyklus spielbar.</li>
+            <li>Wer keine Zeit hat, pausiert einfach.</li>
+          </ul>
+        </div>
+
+        <div id="box-groups" class="box-grid" aria-live="polite">
+          <p class="loading">Boxen werden geladen …</p>
+        </div>
+
+        <p class="updated" id="box-updated"></p>
+      </div>
+    </section>
+
+    <section class="section section-tinted" id="opensquash">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Open Squash · jeden Sonntag</p>
+            <h2>Squash ausprobieren</h2>
+          </div>
+          <p class="section-note"><a href="opensquash/">Alle Infos zu Open Squash</a></p>
+        </div>
+
+        <div class="box-intro">
+          <div>
+            <p>Jeden Sonntag um 17 Uhr auf Court 9 in der <a href="https://movesportwelt.de/" rel="noopener">MOVE-Sportwelt</a>. Das erste Schnuppertraining ist kostenlos – Schläger und Bälle sind da.</p>
+            <p>Ohne Voranmeldung genauso möglich, für alle Alters- und Leistungsklassen.</p>
+            <div class="link-row">
+              <a class="button button-primary" href="opensquash/">Mehr zu Open Squash</a>
+              <a class="button button-secondary" href="mailto:OpenSquash@Sawusch.net?subject=Open%20Squash%20-%20Anmeldung">Kurz voranmelden</a>
+            </div>
+          </div>
+          <dl class="facts">
+            <div>
+              <dt>Wann</dt>
+              <dd>Sonntags, 17:00 Uhr</dd>
+            </div>
+            <div>
+              <dt>Wo</dt>
+              <dd><a href="https://movesportwelt.de/" rel="noopener">MOVE-Sportwelt</a><br>Court 9</dd>
+            </div>
+            <div>
+              <dt>Für wen</dt>
+              <dd>Alle Levels &amp; Altersklassen</dd>
+            </div>
+            <div>
+              <dt>Kosten</dt>
+              <dd>Erstes Schnuppertraining kostenlos</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="verein">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Der Verein</p>
+            <h2>Skwosch-Frösche Marburg e.V.</h2>
+          </div>
+          <p class="section-note"><a href="https://de.wikipedia.org/wiki/Skwosch-Fr%C3%B6sche_Marburg" rel="noopener">Vereinsgeschichte auf Wikipedia</a></p>
+        </div>
+
+        <div class="verein-grid">
+          <div class="verein-copy">
+            <p>Die Skwosch-Frösche wurden am 29. April 1984 gegründet. Der Name geht auf den Werbeslogan „Sei kein Frosch, spiele Squash!“ zurück. Seitdem gehört der Verein zur Marburger Squash-Szene und war zeitweise sogar in der 1. und 2. Bundesliga vertreten. Abgesehen davon liegt der Hauptfokus für den Verein seit jeher im Breitensport und der Jugendarbeit.</p>
+            <p>Trainiert und gespielt wird in der <a href="https://movesportwelt.de/" rel="noopener">MOVE-Sportwelt</a> Marburg. Das vereinsinterne Mannschaftstraining findet üblicherweise mittwochabends statt. Der Verein organisiert außerdem eine <a href="#boxleague">Hobbyliga</a> und Open Squash als offenes Angebot für neue Spielerinnen und Spieler.</p>
+            <p>Ob Wiedereinsteiger, ambitionierte Freizeitspielerin oder Nachwuchs: Wer in Marburg Squash spielen möchte, ist bei uns herzlich willkommen.</p>
+          </div>
+          <dl class="facts">
+            <div>
+              <dt>Gegründet</dt>
+              <dd>29. April 1984</dd>
+            </div>
+            <div>
+              <dt>Spielort</dt>
+              <dd><a href="https://movesportwelt.de/" rel="noopener">MOVE-Sportwelt</a><br>Willy-Mock-Straße 2<br>35037 Marburg</dd>
+            </div>
+            <div>
+              <dt>Ligabetrieb</dt>
+              <dd>Mannschaften im hessischen Ligasystem</dd>
+            </div>
+            <div>
+              <dt>Breitensport</dt>
+              <dd>Jugendarbeit, Open Squash und Hobbyliga</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tinted" id="jugend">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Squash für Kinder</p>
+            <h2>Jugend</h2>
+          </div>
+        </div>
+
+        <div class="jugend-grid">
+          <div class="jugend-visual">
+            <img src="img/logo-kids-transparent.png" alt="Frosch mit Squaschläger und gelber Kappe – Logo der Jugend der Skwosch-Frösche" width="1254" height="1254" loading="lazy">
+          </div>
+          <div class="jugend-card">
+            <h3>Schnuppertraining für Kinder</h3>
+            <p>Squash verbindet Koordination, Ausdauer und Taktik – und ist damit eine tolle Sportart für Kinder, dies spielerisch zu erlernen. Unsere lizenzierten Jugendtrainer bieten regelmäßig ein kostenloses Schnuppertraining an. Der Spaß für die Kinder steht bei uns im Vordergrund. Einfach vorbeikommen¹ und Freunde mitbringen!</p>
+            <dl class="jugend-facts">
+              <div>
+                <dt>Wer</dt>
+                <dd>Kinder und Jugendliche im Alter von 7–17 Jahren</dd>
+              </div>
+              <div>
+                <dt>Wann</dt>
+                <dd>jeden Sonntag², 14:15–15:00 Uhr</dd>
+              </div>
+              <div>
+                <dt>Wo</dt>
+                <dd><a href="https://movesportwelt.de/" rel="noopener">MOVE-Sportwelt</a> Marburg<br>Court 10</dd>
+              </div>
+            </dl>
+            <p class="jugend-note">¹Hallenschuhe und Sportkleidung einpacken; Squashausrüstung gibts kostenlos von uns</p>
+            <p class="jugend-note">²nicht während der Schulferien</p>
+            <p class="jugend-contact">Bei Fragen: <a href="mailto:skwosch.froesche.ev@gmail.com">skwosch.froesche.ev@gmail.com</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="kontakt">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Mitmachen</p>
+            <h2>Kontakt &amp; Mitgliedschaft</h2>
+          </div>
+        </div>
+
+        <div class="contact-grid">
+          <article class="contact-card">
+            <h3>Squash ausprobieren</h3>
+            <p>Jeden Sonntag kostenlos und ohne Vorkenntnisse; einfach vorbeikommen.<br>Kinder und Jugendliche: Schnuppertraining ab 14:15 Uhr. Erwachsene: Open Squash ab 17:00 Uhr.</p>
+            <div class="contact-actions">
+              <a class="button button-secondary" href="#jugend">Jugend</a>
+              <a class="button button-secondary" href="opensquash/">Open Squash</a>
+            </div>
+          </article>
+          <article class="contact-card">
+            <h3>Mitglied werden</h3>
+            <p>Du möchtest echte Ligaspiele in einer Mannschaft bestreiten oder einfach nur gern Teil unseres Vereins werden? Einfach den Mitgliedsantrag online ausfüllen.</p>
+            <a class="button button-secondary" href="https://mgvo.de/prog/pub_mitantrag.php?call_id=6a8e57cb3117bf2a9b4ac9c3757cf5ee" target="_blank" rel="noopener noreferrer">Zum Mitgliedsantrag</a>
+          </article>
+          <article class="contact-card contact-card--contact">
+            <h3>Kontakt &amp; Anfahrt</h3>
+            <p class="contact-text">Bei Fragen einfach eine Mail schreiben.</p>
+            <div class="map-label">
+              Anfahrt:
+              <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Willy-Mock-Stra%C3%9Fe+2%2C+35037+Marburg" rel="noopener">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                Willy-Mock-Straße 2, 35037 Marburg
+              </a>
+            </div>
+            <a class="button button-secondary" data-form="contact" href="mailto:skwosch.froesche.ev@gmail.com?subject=Kontakt%20Skwosch-Fr%C3%B6sche">E-Mail schreiben</a>
+          </article>
+        </div>
+
+        <div class="link-row">
+          <a href="https://www.instagram.com/skwoschfroesche_mr/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="https://de.wikipedia.org/wiki/Skwosch-Fr%C3%B6sche_Marburg" target="_blank" rel="noopener noreferrer">Wikipedia</a>
+          <a href="https://hessen.dsqv.de" target="_blank" rel="noopener noreferrer">Hessischer Squashverband</a>
+          <a href="turnierarchiv/" target="_blank" rel="noopener noreferrer">Turnierarchiv</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>© Skwosch-Frösche Marburg e.V. · <a href="mailto:skwosch.froesche.ev@gmail.com">skwosch.froesche.ev@gmail.com</a></p>
+      <p>Daten: <a href="https://www.squash-liga.com/hessen/" rel="noopener">squash-liga.com</a> · <a href="https://www.squashlevels.com/" rel="noopener">SquashLevels</a>. Impressum und Datenschutz werden ergänzt.</p>
+    </div>
+  </footer>
+</body>
+</html>

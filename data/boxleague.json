@@ -1,0 +1,165 @@
+{
+  "updatedAt": "2026-11-29T12:53:18.786Z",
+  "box": {
+    "id": "6952",
+    "name": "Skwosch-Frösche Marburg Box Leagues",
+    "start": "2026-11-15",
+    "end": "2027-01-31",
+    "url": "https://app.squashlevels.com/box?boxid=6952"
+  },
+  "groups": [
+    {
+      "number": "1",
+      "standings": [
+        {
+          "name": "André Busch",
+          "played": 0,
+          "wins": 0,
+          "losses": 0,
+          "setsWon": 0,
+          "setsLost": 0,
+          "points": 0
+        },
+        {
+          "name": "Heiner Wagenfeld",
+          "played": 0,
+          "wins": 0,
+          "losses": 0,
+          "setsWon": 0,
+          "setsLost": 0,
+          "points": 0
+        },
+        {
+          "name": "Maximilian Widemann",
+          "played": 0,
+          "wins": 0,
+          "losses": 0,
+          "setsWon": 0,
+          "setsLost": 0,
+          "points": 0
+        },
+        {
+          "name": "Ralf Klose",
+          "played": 0,
+          "wins": 0,
+          "losses": 0,
+          "setsWon": 0,
+          "setsLost": 0,
+          "points": 0
+        },
+        {
+          "name": "Tobias Stein",
+          "played": 0,
+          "wins": 0,
+          "losses": 0,
+          "setsWon": 0,
+          "setsLost": 0,
+          "points": 0
+        }
+      ],
+      "matches": []
+    },
+    {
+      "number": "2",
+      "standings": [
+        {
+          "name": "Edgar Höhne",
+          "played": 0,
+          "wins": 0,
+          "losses": 0,
+          "setsWon": 0,
+          "setsLost": 0,
+          "points": 0
+        },
+        {
+          "name": "Morten Lars Brandt",
+          "played": 0,
+          "wins": 0,
+          "losses": 0,
+          "setsWon": 0,
+          "setsLost": 0,
+          "points": 0
+        },
+        {
+          "name": "Sascha Christ",
+          "played": 0,
+          "wins": 0,
+          "losses": 0,
+          "setsWon": 0,
+          "setsLost": 0,
+          "points": 0
+        },
+        {
+          "name": "Stefanie Gröning",
+          "played": 0,
+          "wins": 0,
+          "losses": 0,
+          "setsWon": 0,
+          "setsLost": 0,
+          "points": 0
+        },
+        {
+          "name": "Stevan Brckalo",
+          "played": 0,
+          "wins": 0,
+          "losses": 0,
+          "setsWon": 0,
+          "setsLost": 0,
+          "points": 0
+        }
+      ],
+      "matches": []
+    },
+    {
+      "number": "3",
+      "standings": [
+        {
+          "name": "Detlev Gerling",
+          "played": 0,
+          "wins": 0,
+          "losses": 0,
+          "setsWon": 0,
+          "setsLost": 0,
+          "points": 0
+        },
+        {
+          "name": "Jörg Dieterich",
+          "played": 0,
+          "wins": 0,
+          "losses": 0,
+          "setsWon": 0,
+          "setsLost": 0,
+          "points": 0
+        },
+        {
+          "name": "Marc Paulus",
+          "played": 0,
+          "wins": 0,
+          "losses": 0,
+          "setsWon": 0,
+          "setsLost": 0,
+          "points": 0
+        },
+        {
+          "name": "Marcel Adler",
+          "played": 0,
+          "wins": 0,
+          "losses": 0,
+          "setsWon": 0,
+          "setsLost": 0,
+          "points": 0
+        },
+        {
+          "name": "Sophie Kauffeld",
+          "played": 0,
+          "wins": 0,
+          "losses": 0,
+          "setsWon": 0,
+          "setsLost": 0,
+          "points": 0
+        }
+      ],
+      "matches": []
+    }
+  ]
+}

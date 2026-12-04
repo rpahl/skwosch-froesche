@@ -1,0 +1,33 @@
+{
+  "forms": {
+    "trial": "",
+    "membership": "",
+    "contact": ""
+  },
+  "news": [
+    {
+      "date": "2026-11-29",
+      "title": "Open Squash: sonntags kostenlos Squash ausprobieren",
+      "text": "Jeden Sonntag um 17 Uhr auf Court 9 in der MOVE-Sportwelt. Das Schnuppertraining ist pro Person einmalig kostenlos, Schläger und Bälle werden gestellt.",
+      "url": "opensquash/"
+    },
+    {
+      "date": "2026-11-15",
+      "title": "Box League: neuer Zyklus gestartet",
+      "text": "Der aktuelle Box-League-Zyklus läuft vom 15. November 2026 bis 31. Januar 2027. Gespielt wird in drei Boxen. Die Paarungen werden per E-Mail angekündigt, die Ergebnisse werden bei SquashLevels eingetragen.",
+      "url": "#boxleague"
+    },
+    {
+      "date": "2026-09-18",
+      "title": "Saison 2026/27: drei Teams am Start",
+      "text": "Unsere erste Mannschaft spielt in der Landesliga Nord, die zweite in der Bezirksliga Nord und die dritte in der Kreisliga. Spieltermine und Ergebnisse werden auf dieser Seite automatisch aktualisiert.",
+      "url": "#liga"
+    },
+    {
+      "date": "2026-04-25",
+      "title": "Saisonabschluss-Turnier 2026",
+      "text": "Das Saisonabschluss-Turnier in der MOVE-Sportwelt war ein voller Erfolg. Die Ergebnisse und Bilder sind im Turnierarchiv zu finden.",
+      "url": "turnierarchiv/#t2026"
+    }
+  ]
+}

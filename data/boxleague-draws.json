@@ -1,0 +1,121 @@
+{
+  "updatedAt": "2026-11-29T17:33:18.650Z",
+  "cycle": {
+    "id": "6952:2026-11-15",
+    "boxId": "6952",
+    "start": "2026-11-15",
+    "end": "2027-01-31"
+  },
+  "rounds": [
+    {
+      "index": 0,
+      "start": "2026-11-15",
+      "end": "2026-11-28",
+      "boxes": [
+        {
+          "number": "1",
+          "pairs": [
+            [
+              "Maximilian Widemann",
+              "Ralf Klose"
+            ],
+            [
+              "André Busch",
+              "Tobias Stein"
+            ]
+          ],
+          "byes": [
+            "Heiner Wagenfeld"
+          ]
+        },
+        {
+          "number": "2",
+          "pairs": [
+            [
+              "Stefanie Gröning",
+              "Stevan Brckalo"
+            ],
+            [
+              "Edgar Höhne",
+              "Morten Lars Brandt"
+            ]
+          ],
+          "byes": [
+            "Sascha Christ"
+          ]
+        },
+        {
+          "number": "3",
+          "pairs": [
+            [
+              "Detlev Gerling",
+              "Marcel Adler"
+            ],
+            [
+              "Jörg Dieterich",
+              "Marc Paulus"
+            ]
+          ],
+          "byes": [
+            "Sophie Kauffeld"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "start": "2026-11-29",
+      "end": "2026-12-12",
+      "boxes": [
+        {
+          "number": "1",
+          "pairs": [
+            [
+              "Heiner Wagenfeld",
+              "Ralf Klose"
+            ],
+            [
+              "André Busch",
+              "Maximilian Widemann"
+            ]
+          ],
+          "byes": [
+            "Tobias Stein"
+          ]
+        },
+        {
+          "number": "2",
+          "pairs": [
+            [
+              "Edgar Höhne",
+              "Sascha Christ"
+            ],
+            [
+              "Morten Lars Brandt",
+              "Stevan Brckalo"
+            ]
+          ],
+          "byes": [
+            "Stefanie Gröning"
+          ]
+        },
+        {
+          "number": "3",
+          "pairs": [
+            [
+              "Marcel Adler",
+              "Sophie Kauffeld"
+            ],
+            [
+              "Detlev Gerling",
+              "Jörg Dieterich"
+            ]
+          ],
+          "byes": [
+            "Marc Paulus"
+          ]
+        }
+      ]
+    }
+  ]
+}
