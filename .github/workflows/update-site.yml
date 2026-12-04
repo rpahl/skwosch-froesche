@@ -1,0 +1,59 @@
+# Scheduled workflows only run from the repository's default branch.
+name: Update club homepage data
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "scripts/update-data.mjs"
+      - "scripts/update-draws.mjs"
+      - ".github/workflows/update-site.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-club-homepage
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out the triggering branch
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Crawl squash-liga and SquashLevels
+        run: node scripts/update-data.mjs
+
+      # Optional: BOXLEAGUE_TOKEN is a read-only token for the private
+      # rpahl/boxleague repo. Without it, existing pairings are kept.
+      - name: Update box league pairings
+        env:
+          BOXLEAGUE_TOKEN: ${{ secrets.BOXLEAGUE_TOKEN }}
+        run: node scripts/update-draws.mjs
+
+      - name: Commit updated data
+        run: |
+          git config user.name "club-homepage-bot"
+          git config user.email "club-homepage-bot@users.noreply.github.com"
+          if git diff --quiet -- data; then
+            echo "No data changes."
+            exit 0
+          fi
+          git add data
+          git commit -m "data: update club homepage $(date -u +%F)"
+          git pull --rebase --autostash
+          git push
