@@ -129,6 +129,32 @@ p {
   flex: 0 0 auto;
 }
 
+.header-social {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  flex: 0 0 auto;
+}
+
+.header-instagram {
+  display: flex;
+  flex: 0 0 auto;
+}
+
+.header-instagram img {
+  display: block;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  box-shadow: 0 1px 1px rgb(0 0 0 / 18%);
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+
+.header-instagram:hover img {
+  transform: translateY(-1px);
+  box-shadow: 0 3px 10px rgb(0 0 0 / 24%);
+}
+
 .header-partner {
   display: flex;
   align-items: center;
@@ -1081,6 +1107,46 @@ tbody tr.is-home:hover td {
   color: #f0f7ed;
 }
 
+@media (max-width: 360px) {
+  .header-brand {
+    gap: .4rem;
+  }
+
+  .brand {
+    gap: .45rem;
+  }
+
+  .brand img {
+    width: 40px;
+    height: 40px;
+  }
+
+  .brand-text strong {
+    font-size: .92rem;
+  }
+
+  .brand-text small {
+    font-size: .7rem;
+  }
+
+  .header-social {
+    gap: .35rem;
+  }
+
+  .header-instagram img {
+    width: 22px;
+    height: 22px;
+  }
+
+  .header-partner {
+    padding: .2rem .28rem;
+  }
+
+  .header-partner img {
+    height: 22px;
+  }
+}
+
 @media (max-width: 760px) {
   html {
     scroll-padding-top: 9.5rem;
@@ -1097,6 +1163,11 @@ tbody tr.is-home:hover td {
     width: 100%;
     justify-content: space-between;
     gap: .6rem;
+  }
+
+  .header-instagram img {
+    width: 26px;
+    height: 26px;
   }
 
   .header-partner img {
