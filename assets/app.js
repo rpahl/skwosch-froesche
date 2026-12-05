@@ -1,11 +1,12 @@
 "use strict";
 
 const $ = (selector, root = document) => root.querySelector(selector);
+const DATA_BASE = document.body?.dataset.base ?? "";
 const DATA_PATHS = {
-  site: "data/site.json",
-  league: "data/league.json",
-  box: "data/boxleague.json",
-  draws: "data/boxleague-draws.json",
+  site: `${DATA_BASE}data/site.json`,
+  league: `${DATA_BASE}data/league.json`,
+  box: `${DATA_BASE}data/boxleague.json`,
+  draws: `${DATA_BASE}data/boxleague-draws.json`,
 };
 
 function escapeHtml(value) {
@@ -149,9 +150,13 @@ function renderNews(news = []) {
     target.innerHTML = `<p class="empty">Aktuell keine Neuigkeiten.</p>`;
     return;
   }
-  target.innerHTML = news
+  const limitValue = Number.parseInt(target.dataset.limit ?? "", 10);
+  const limit = Number.isFinite(limitValue) && limitValue > 0 ? limitValue : null;
+  const sorted = news
     .slice()
-    .sort((a, b) => String(b.date).localeCompare(String(a.date)))
+    .sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  const visible = limit ? sorted.slice(0, limit) : sorted;
+  target.innerHTML = visible
     .map(
       (item) => `<article class="news-card">
         <time datetime="${escapeHtml(item.date)}">${formatDate(item.date)}</time>
@@ -467,12 +472,15 @@ function renderBox(box, draws) {
 }
 
 async function main() {
-  const [site, league, box, draws] = await Promise.all([
-    loadJson(DATA_PATHS.site),
-    loadJson(DATA_PATHS.league),
-    loadJson(DATA_PATHS.box),
-    loadJson(DATA_PATHS.draws),
-  ]);
+  const newsOnly = document.body.dataset.newsOnly === "true";
+  const [site, league, box, draws] = newsOnly
+    ? [await loadJson(DATA_PATHS.site), null, null, null]
+    : await Promise.all([
+        loadJson(DATA_PATHS.site),
+        loadJson(DATA_PATHS.league),
+        loadJson(DATA_PATHS.box),
+        loadJson(DATA_PATHS.draws),
+      ]);
 
   applyFormLinks(site?.forms ?? {});
   renderNews(site?.news ?? []);
