@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T12:53:18.786Z",
+  "updatedAt": "2026-12-05T08:45:57.290Z",
   "box": {
     "id": "6952",
     "name": "Skwosch-Frösche Marburg Box Leagues",
@@ -48,6 +48,15 @@
           "points": 0
         },
         {
+          "name": "Sascha Christ",
+          "played": 0,
+          "wins": 0,
+          "losses": 0,
+          "setsWon": 0,
+          "setsLost": 0,
+          "points": 0
+        },
+        {
           "name": "Tobias Stein",
           "played": 0,
           "wins": 0,
@@ -72,7 +81,7 @@
           "points": 0
         },
         {
-          "name": "Morten Lars Brandt",
+          "name": "Marc Paulus",
           "played": 0,
           "wins": 0,
           "losses": 0,
@@ -81,7 +90,7 @@
           "points": 0
         },
         {
-          "name": "Sascha Christ",
+          "name": "Morten Lars Brandt",
           "played": 0,
           "wins": 0,
           "losses": 0,
@@ -132,7 +141,7 @@
           "points": 0
         },
         {
-          "name": "Marc Paulus",
+          "name": "Marcel Adler",
           "played": 0,
           "wins": 0,
           "losses": 0,
@@ -141,7 +150,7 @@
           "points": 0
         },
         {
-          "name": "Marcel Adler",
+          "name": "Niklas Werner",
           "played": 0,
           "wins": 0,
           "losses": 0,

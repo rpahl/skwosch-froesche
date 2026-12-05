@@ -1,1 +1,4 @@
 tags
+outbox/
+__pycache__/
+*.pyc

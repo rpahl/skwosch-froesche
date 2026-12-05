@@ -118,6 +118,8 @@ function parseTeamPage(html) {
     const home = text(anchors[0][2]);
     const away = text(anchors[1][2]);
     if (!home || !away) continue;
+    const homeUrl = new URL(attr(anchors[0][1]), SQUASH_LIGA).href;
+    const awayUrl = new URL(attr(anchors[1][1]), SQUASH_LIGA).href;
 
     const scoreCells = [...chunk.matchAll(/<div class="col-xs-2 col-sm-1 col-md-1"\s*>([\s\S]*?)<\/div>/gi)].map((cell) => text(cell[1]));
     const points = scoreCells[0] ?? "";
@@ -138,6 +140,8 @@ function parseTeamPage(html) {
       venue: header.venue,
       home,
       away,
+      homeUrl,
+      awayUrl,
       homePoints,
       awayPoints,
       played: Boolean(playedMatch),
