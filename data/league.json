@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T12:53:18.792Z",
+  "updatedAt": "2026-12-05T06:46:25.699Z",
   "source": "https://www.squash-liga.com/hessen/",
   "teams": [
     {
@@ -12,19 +12,33 @@
         {
           "pos": 1,
           "team": "Erster Frankfurter Squash Club (EFSC) 2",
-          "played": "4",
+          "played": "5",
           "won": "3",
           "drawnUp": "1",
           "drawnDown": "0",
-          "lost": "0",
+          "lost": "1",
           "points": "11",
-          "matches": "12:4",
-          "sets": "23",
-          "setPoints": "133",
+          "matches": "12:8",
+          "sets": "15",
+          "setPoints": "87",
           "own": false
         },
         {
           "pos": 2,
+          "team": "Squash Club Gießen 2",
+          "played": "5",
+          "won": "2",
+          "drawnUp": "1",
+          "drawnDown": "2",
+          "lost": "0",
+          "points": "10",
+          "matches": "13:7",
+          "sets": "14",
+          "setPoints": "80",
+          "own": false
+        },
+        {
+          "pos": 3,
           "team": "Skwosch-Frösche Marburg 1",
           "played": "4",
           "won": "1",
@@ -36,20 +50,6 @@
           "sets": "9",
           "setPoints": "-2",
           "own": true
-        },
-        {
-          "pos": 3,
-          "team": "Squash Club Gießen 2",
-          "played": "4",
-          "won": "1",
-          "drawnUp": "1",
-          "drawnDown": "2",
-          "lost": "0",
-          "points": "7",
-          "matches": "9:7",
-          "sets": "6",
-          "setPoints": "34",
-          "own": false
         },
         {
           "pos": 4,
