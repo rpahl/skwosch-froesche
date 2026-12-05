@@ -15,7 +15,7 @@ on:
         required: false
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: prepare-home-match-mail
@@ -66,3 +66,17 @@ jobs:
           MAIL_PASSWORD: ${{ secrets.MAIL_PASSWORD }}
           MAIL_TO: ${{ secrets.MAIL_TO }}
         run: python3 scripts/send-home-match-mail.py outbox
+
+      - name: Publish news item
+        if: steps.draft.outputs.found == 'true' && github.event.inputs.dry_run != 'true'
+        run: |
+          git config user.name "club-homepage-bot"
+          git config user.email "club-homepage-bot@users.noreply.github.com"
+          if git diff --quiet -- data/site.json; then
+            echo "No news update."
+            exit 0
+          fi
+          git add data/site.json
+          git commit -m "news: add home match announcement"
+          git pull --rebase --autostash
+          git push

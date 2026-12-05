@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DATA_DIR = join(ROOT, "data");
+const SITE_PATH = join(DATA_DIR, "site.json");
 const OUT_DIR = join(ROOT, "outbox");
 const TIME_ZONE = "Europe/Berlin";
 
@@ -75,6 +76,15 @@ function unique(values) {
   return [...new Set(values)];
 }
 
+function countWord(count) {
+  return ["null", "ein", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun", "zehn"][count] ?? String(count);
+}
+
+function countWordTitle(count) {
+  const word = countWord(count);
+  return word[0].toUpperCase() + word.slice(1);
+}
+
 function groupByDate(matches) {
   const groups = new Map();
   for (const match of matches) {
@@ -96,15 +106,15 @@ function buildMail(matches, weekStart, weekEnd) {
     count === 1
       ? `[Entwurf] Heimspiel am ${dateLabel(singleDate)}, ${matches[0].time} Uhr: ${matches[0].home} vs ${matches[0].away}`
       : dateCount === 1
-        ? `[Entwurf] ${count} Heimspiele am ${dateLabel(singleDate)}`
+        ? `[Entwurf] ${countWordTitle(count)} Heimspiele am ${dateLabel(singleDate)}`
         : `[Entwurf] Heimspiele vom ${dateShort(isoDate(weekStart))} bis ${dateShort(isoDate(weekEnd))}`;
 
   const intro =
     count === 1
-      ? `am <strong>${dateLabel(singleDate)}</strong> steht ein Heimspiel ${venueText} an:`
+      ? `am <strong>${dateLabel(singleDate)}</strong>, steht ein Heimspiel ${venueText} an:`
       : dateCount === 1
-        ? `am <strong>${dateLabel(singleDate)}</strong> stehen <strong>${count} Heimspiele</strong> ${venueText} an:`
-        : `diese Woche stehen <strong>${count} Heimspiele</strong> ${venueText} an:`;
+        ? `am <strong>${dateLabel(singleDate)}</strong>, stehen <strong>${countWord(count)} Heimspiele</strong> ${venueText} an:`
+        : `diese Woche stehen <strong>${countWord(count)} Heimspiele</strong> ${venueText} an:`;
 
   const htmlParts = ["<p>Hallo Frösche,</p>", `<p>${intro}</p>`];
 
@@ -132,10 +142,10 @@ function buildMail(matches, weekStart, weekEnd) {
     "Hallo Frösche,",
     "",
     count === 1
-      ? `am ${dateLabel(singleDate)} steht ein Heimspiel ${venueText} an:`
+      ? `am ${dateLabel(singleDate)}, steht ein Heimspiel ${venueText} an:`
       : dateCount === 1
-        ? `am ${dateLabel(singleDate)} stehen ${count} Heimspiele ${venueText} an:`
-        : `diese Woche stehen ${count} Heimspiele ${venueText} an:`,
+        ? `am ${dateLabel(singleDate)}, stehen ${countWord(count)} Heimspiele ${venueText} an:`
+        : `diese Woche stehen ${countWord(count)} Heimspiele ${venueText} an:`,
     "",
   ];
 
@@ -166,6 +176,68 @@ function buildMail(matches, weekStart, weekEnd) {
     plain: plainLines.join("\n"),
     attachmentName: `heimspiele-${singleDate ?? isoDate(weekStart)}.html`,
   };
+}
+
+function buildNewsItem(matches, weekStart, weekEnd) {
+  const dates = groupByDate(matches);
+  const count = matches.length;
+  const dateCount = dates.length;
+  const singleDate = dateCount === 1 ? dates[0][0] : null;
+  const venues = unique(matches.map((match) => match.venue).filter(Boolean));
+  const venueText = venues.length === 1 && /move/i.test(venues[0]) ? "in der MOVE-Sportwelt" : "zu Hause";
+
+  const title =
+    count === 1
+      ? `Heimspiel am ${dateLabel(singleDate)}: ${matches[0].home} gegen ${matches[0].away}`
+      : dateCount === 1
+        ? `${countWordTitle(count)} Heimspiele am ${dateLabel(singleDate)}`
+        : `Heimspiele vom ${dateShort(isoDate(weekStart))} bis ${dateShort(isoDate(weekEnd))}`;
+
+  const textParts = [];
+  if (count === 1) {
+    textParts.push(`Am ${dateLabel(singleDate)}, steht ein Heimspiel ${venueText} an.`);
+  } else if (dateCount === 1) {
+    textParts.push(`Am ${dateLabel(singleDate)}, stehen ${countWord(count)} Heimspiele ${venueText} an.`);
+  } else {
+    textParts.push(`Diese Woche stehen ${countWord(count)} Heimspiele ${venueText} an.`);
+  }
+
+  for (const [date, dayMatches] of dates) {
+    const times = unique(dayMatches.map((match) => match.time).filter(Boolean));
+    if (times.length === 1) {
+      textParts.push(`${dateCount > 1 ? `${dateLabel(date)}, ` : ""}${times[0]} Uhr:`);
+    } else if (dateCount > 1) {
+      textParts.push(`${dateLabel(date)}:`);
+    }
+    for (const match of dayMatches) {
+      const time = times.length === 1 ? "" : match.time ? `${match.time} Uhr, ` : "";
+      textParts.push(`${time}${match.home} gegen ${match.away}.`);
+    }
+  }
+
+  textParts.push(count === 1 ? "Kommt vorbei und unterstützt unser Team!" : "Kommt vorbei und unterstützt unsere Teams!");
+
+  return {
+    id: `home-matches-${isoDate(weekStart)}`,
+    date: matches[0].date,
+    title,
+    text: textParts.join(" "),
+    url: "#liga",
+  };
+}
+
+async function upsertNews(item) {
+  const site = JSON.parse(await readFile(SITE_PATH, "utf8"));
+  const news = Array.isArray(site.news) ? site.news : [];
+  const existing = news.findIndex((entry) => entry.id === item.id);
+  if (existing >= 0) {
+    news[existing] = { ...news[existing], ...item };
+  } else {
+    news.unshift(item);
+  }
+  site.news = news;
+  await writeFile(SITE_PATH, `${JSON.stringify(site, null, 2)}\n`);
+  return existing >= 0 ? "aktualisiert" : "angelegt";
 }
 
 async function main() {
@@ -211,6 +283,12 @@ async function main() {
   await writeFile(join(OUT_DIR, "body.txt"), `${mail.plain}\n`);
   await writeFile(join(OUT_DIR, "home-matches.html"), `${mail.html}\n`);
   await writeFile(join(OUT_DIR, "attachment-name.txt"), `${mail.attachmentName}\n`);
+
+  if (!process.argv.includes("--no-news")) {
+    const newsItem = buildNewsItem(matches, weekStart, weekEnd);
+    const result = await upsertNews(newsItem);
+    console.log(`News ${result}: ${newsItem.title}`);
+  }
 
   console.log(`Entwurf erstellt: ${mail.subject}`);
   console.log(`Zeitraum: ${start} bis ${end}, ${matches.length} Heimspiel(e).`);
