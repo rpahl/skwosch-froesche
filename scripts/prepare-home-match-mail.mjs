@@ -219,6 +219,7 @@ function buildNewsItem(matches, weekStart, weekEnd) {
 
   return {
     id: `home-matches-${isoDate(weekStart)}`,
+    category: "home-match",
     date: matches[0].date,
     title,
     text: textParts.join(" "),

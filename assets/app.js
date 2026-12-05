@@ -143,6 +143,25 @@ function initNavSpy() {
   requestUpdate();
 }
 
+const NEWS_CATEGORIES = {
+  "home-match": {
+    label: "Heimspiel",
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10.5 9-7.5 9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-5.5h5V21"/></svg>',
+  },
+  "box-league": {
+    label: "Box League",
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="3" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/><rect x="14" y="14" width="7" height="7" rx="1.2"/></svg>',
+  },
+  tournament: {
+    label: "Turnier",
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8v5a4 4 0 0 1-8 0V3Z"/><path d="M8 5H5v1.5A3.5 3.5 0 0 0 8.5 10"/><path d="M16 5h3v1.5a3.5 3.5 0 0 1-3.5 3.5"/><path d="M12 12v5"/><path d="M8.5 21h7"/><path d="M9.5 17h5v4h-5z"/></svg>',
+  },
+  general: {
+    label: "Allgemein",
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>',
+  },
+};
+
 function renderNews(news = []) {
   const target = $("#news-list");
   if (!target) return;
@@ -157,14 +176,24 @@ function renderNews(news = []) {
     .sort((a, b) => String(b.date).localeCompare(String(a.date)));
   const visible = limit ? sorted.slice(0, limit) : sorted;
   target.innerHTML = visible
-    .map(
-      (item) => `<article class="news-card">
-        <time datetime="${escapeHtml(item.date)}">${formatDate(item.date)}</time>
+    .map((item) => {
+      const categoryKey = Object.hasOwn(NEWS_CATEGORIES, item.category)
+        ? item.category
+        : "general";
+      const category = NEWS_CATEGORIES[categoryKey];
+      return `<article class="news-card">
+        <div class="news-card-meta">
+          <span class="news-category news-category--${categoryKey}">
+            ${category.icon}
+            <span>${category.label}</span>
+          </span>
+          <time datetime="${escapeHtml(item.date)}">${formatDate(item.date)}</time>
+        </div>
         <h3>${escapeHtml(item.title)}</h3>
         <p>${linkMoveSportwelt(item.text)}</p>
         ${item.url ? externalLink(item.url, "Mehr erfahren →") : ""}
-      </article>`,
-    )
+      </article>`;
+    })
     .join("");
 }
 
