@@ -36,18 +36,6 @@
   margin-top: 1.5rem;
 }
 
-.archive-hero-actions .button-ghost {
-  background: rgb(255 255 255 / 8%);
-  border-color: rgb(255 255 255 / 18%);
-  color: #e7f0e4;
-}
-
-.archive-hero-actions .button-ghost:hover {
-  background: rgb(255 255 255 / 16%);
-  border-color: rgb(255 255 255 / 32%);
-  color: var(--white);
-}
-
 .archive-stats {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
