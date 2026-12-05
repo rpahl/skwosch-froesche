@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T08:45:57.377Z",
+  "updatedAt": "2026-12-05T15:40:29.915Z",
   "source": "https://www.squash-liga.com/hessen/",
   "teams": [
     {
@@ -287,15 +287,15 @@
         {
           "pos": 1,
           "team": "Squash Club Gießen 3",
-          "played": "4",
-          "won": "4",
+          "played": "5",
+          "won": "5",
           "drawnUp": "0",
           "drawnDown": "0",
           "lost": "0",
-          "points": "12",
-          "matches": "13:3",
-          "sets": "29",
-          "setPoints": "135",
+          "points": "15",
+          "matches": "17:3",
+          "sets": "40",
+          "setPoints": "190",
           "own": false
         },
         {
@@ -357,15 +357,15 @@
         {
           "pos": 6,
           "team": "1. Darmstädter Squash Club 1979 6",
-          "played": "4",
+          "played": "5",
           "won": "0",
           "drawnUp": "2",
           "drawnDown": "0",
-          "lost": "2",
+          "lost": "3",
           "points": "4",
-          "matches": "5:11",
-          "sets": "-8",
-          "setPoints": "-48",
+          "matches": "5:15",
+          "sets": "-19",
+          "setPoints": "-103",
           "own": false
         },
         {
