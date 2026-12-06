@@ -135,7 +135,7 @@ async function main() {
   const socialPath = join(SOCIAL_DIR, `${id}.jpg`);
   await writeFile(svgPath, svg);
   execFileSync("rsvg-convert", ["-f", "png", "-o", pngPath, svgPath], { stdio: "inherit" });
-  execFileSync("magick", [pngPath, "-background", "#0f3d24", "-alpha", "remove", "-alpha", "off", "-quality", "92", socialPath], { stdio: "inherit" });
+  execFileSync("convert", [pngPath, "-background", "#0f3d24", "-alpha", "remove", "-alpha", "off", "-quality", "92", socialPath], { stdio: "inherit" });
   await writeFile(jpgPath, await readFile(socialPath));
 
   const repository = process.env.GITHUB_REPOSITORY ?? "rpahl/skwosch-froesche";
