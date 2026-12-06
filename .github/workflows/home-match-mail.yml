@@ -1,4 +1,4 @@
-name: Prepare home match mail
+name: Prepare home match mail and Instagram post
 
 on:
   schedule:
@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       dry_run:
-        description: "Create the draft without sending an email"
+        description: "Create drafts and previews without sending email or publishing"
         type: boolean
         default: false
       week_start:
@@ -35,6 +35,9 @@ jobs:
         with:
           node-version: 24
 
+      - name: Install image tools
+        run: sudo apt-get update && sudo apt-get install -y librsvg2-bin imagemagick fonts-dejavu-core
+
       - name: Create draft
         env:
           MAIL_WEEK_START: ${{ github.event.inputs.week_start }}
@@ -51,12 +54,25 @@ jobs:
             echo "Keine Heimspiele in dieser Woche." >> "$GITHUB_STEP_SUMMARY"
           fi
 
-      - name: Upload draft
+      - name: Verify Instagram credentials
+        if: steps.draft.outputs.found == 'true'
+        env:
+          INSTAGRAM_ACCOUNT_ID: ${{ secrets.INSTAGRAM_ACCOUNT_ID }}
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+        run: node scripts/check-instagram.mjs
+
+      - name: Render Instagram post
+        if: steps.draft.outputs.found == 'true'
+        run: node scripts/render-instagram-post.mjs
+
+      - name: Upload draft and Instagram preview
         if: steps.draft.outputs.found == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: home-match-mail
-          path: outbox/
+          path: |
+            outbox/
+            social/instagram/
           if-no-files-found: error
 
       - name: Send draft to the board
@@ -78,5 +94,55 @@ jobs:
           fi
           git add data/site.json
           git commit -m "news: add home match announcement"
+          git pull --rebase --autostash
+          git push
+
+      - name: Commit Instagram image
+        if: steps.draft.outputs.found == 'true' && github.event.inputs.dry_run != 'true'
+        run: |
+          git config user.name "club-homepage-bot"
+          git config user.email "club-homepage-bot@users.noreply.github.com"
+          image_path=$(node -p "require('./outbox/instagram-post.json').imagePath")
+          git add "$image_path"
+          if git diff --cached --quiet; then
+            echo "No Instagram image changes."
+            exit 0
+          fi
+          git commit -m "social: add home match Instagram image"
+          git pull --rebase --autostash
+          git push
+
+      - name: Wait for public Instagram image
+        if: steps.draft.outputs.found == 'true' && github.event.inputs.dry_run != 'true'
+        run: |
+          url=$(node -p "require('./outbox/instagram-post.json').imageUrl")
+          for attempt in $(seq 1 30); do
+            if curl -fsI "$url" >/dev/null; then
+              echo "Image available: $url"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "Image not available: $url" >&2
+          exit 1
+
+      - name: Publish Instagram post
+        if: steps.draft.outputs.found == 'true' && github.event.inputs.dry_run != 'true'
+        env:
+          INSTAGRAM_ACCOUNT_ID: ${{ secrets.INSTAGRAM_ACCOUNT_ID }}
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+        run: node scripts/publish-instagram.mjs
+
+      - name: Record Instagram post
+        if: steps.draft.outputs.found == 'true' && github.event.inputs.dry_run != 'true'
+        run: |
+          git config user.name "club-homepage-bot"
+          git config user.email "club-homepage-bot@users.noreply.github.com"
+          if git diff --quiet -- data/instagram-posts.json; then
+            echo "No Instagram post record changes."
+            exit 0
+          fi
+          git add data/instagram-posts.json
+          git commit -m "social: record Instagram post"
           git pull --rebase --autostash
           git push

@@ -11,7 +11,30 @@
       "category": "home-match",
       "title": "Zwei Heimspiele am Freitag, 11.12.2026",
       "text": "Am Freitag, 11.12.2026, stehen zwei Heimspiele in der MOVE-Sportwelt an. 19:30 Uhr: Skwosch-Frösche Marburg 1 gegen 1. Darmstädter Squash Club 1979 4. Skwosch-Frösche Marburg 3 gegen Squash Cats 1986 Wallau 3. Kommt vorbei und unterstützt unsere Teams!",
-      "url": "#liga"
+      "url": "#liga",
+      "instagram": {
+        "id": "home-matches-2026-12-07",
+        "headline": "HEIMSPIELE",
+        "dateText": "Freitag, 11.12.2026",
+        "venue": "MOVE-Sportwelt Marburg",
+        "matches": [
+          {
+            "date": "2026-12-11",
+            "dateLabel": "Freitag, 11.12.2026",
+            "time": "19:30",
+            "home": "Skwosch-Frösche Marburg 1",
+            "away": "1. Darmstädter Squash Club 1979 4"
+          },
+          {
+            "date": "2026-12-11",
+            "dateLabel": "Freitag, 11.12.2026",
+            "time": "19:30",
+            "home": "Skwosch-Frösche Marburg 3",
+            "away": "Squash Cats 1986 Wallau 3"
+          }
+        ],
+        "caption": "Heimspiele am Freitag, 11.12.2026\n\n19:30 Uhr: Skwosch-Frösche Marburg 1 gegen 1. Darmstädter Squash Club 1979 4.\n19:30 Uhr: Skwosch-Frösche Marburg 3 gegen Squash Cats 1986 Wallau 3.\n\nKommt vorbei und unterstützt unsere Teams!\n\nAlle Infos und Spielplan: https://skwosch-froesche.de/#liga\n#SkwoschFroesche #Squash #Marburg"
+      }
     },
     {
       "date": "2026-11-29",

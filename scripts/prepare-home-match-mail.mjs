@@ -227,6 +227,51 @@ function buildNewsItem(matches, weekStart, weekEnd) {
   };
 }
 
+function buildInstagramPost(matches, weekStart, weekEnd) {
+  const dates = groupByDate(matches);
+  const count = matches.length;
+  const dateCount = dates.length;
+  const singleDate = dateCount === 1 ? dates[0][0] : null;
+  const venues = unique(matches.map((match) => match.venue).filter(Boolean));
+  const venue = venues.length === 1 && /move/i.test(venues[0]) ? "MOVE-Sportwelt Marburg" : "zu Hause";
+  const dateText = dateCount === 1
+    ? dateLabel(singleDate)
+    : `${dateShort(isoDate(weekStart))} – ${dateShort(isoDate(weekEnd))}`;
+  const rows = dates.flatMap(([date, dayMatches]) =>
+    dayMatches.map((match) => ({
+      date,
+      dateLabel: dateLabel(date),
+      time: match.time ?? "",
+      home: match.home,
+      away: match.away,
+    })),
+  );
+
+  const captionLines = rows.map((row) => {
+    const prefix = dateCount > 1 ? `${row.dateLabel}, ` : "";
+    const time = row.time ? `${row.time} Uhr: ` : "";
+    return `${prefix}${time}${row.home} gegen ${row.away}.`;
+  });
+
+  return {
+    id: `home-matches-${isoDate(weekStart)}`,
+    headline: count === 1 ? "HEIMSPIEL" : "HEIMSPIELE",
+    dateText,
+    venue,
+    matches: rows,
+    caption: [
+      `${count === 1 ? "Heimspiel" : "Heimspiele"} ${dateCount === 1 ? `am ${dateLabel(singleDate)}` : `vom ${dateShort(isoDate(weekStart))} bis ${dateShort(isoDate(weekEnd))}`}`,
+      "",
+      ...captionLines,
+      "",
+      count === 1 ? "Kommt vorbei und unterstützt unser Team!" : "Kommt vorbei und unterstützt unsere Teams!",
+      "",
+      "Alle Infos und Spielplan: https://skwosch-froesche.de/#liga",
+      "#SkwoschFroesche #Squash #Marburg",
+    ].join("\n"),
+  };
+}
+
 async function upsertNews(item) {
   const site = JSON.parse(await readFile(SITE_PATH, "utf8"));
   const news = Array.isArray(site.news) ? site.news : [];
@@ -285,8 +330,12 @@ async function main() {
   await writeFile(join(OUT_DIR, "home-matches.html"), `${mail.html}\n`);
   await writeFile(join(OUT_DIR, "attachment-name.txt"), `${mail.attachmentName}\n`);
 
+  const instagramPost = buildInstagramPost(matches, weekStart, weekEnd);
+  await writeFile(join(OUT_DIR, "instagram.json"), `${JSON.stringify(instagramPost, null, 2)}\n`);
+
   if (!process.argv.includes("--no-news")) {
     const newsItem = buildNewsItem(matches, weekStart, weekEnd);
+    newsItem.instagram = instagramPost;
     const result = await upsertNews(newsItem);
     console.log(`News ${result}: ${newsItem.title}`);
   }
