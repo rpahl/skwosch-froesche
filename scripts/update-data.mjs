@@ -14,7 +14,7 @@ const TEAMS = [
 ];
 const BOX_CLUB_ID = 40690;
 const BOX_API = "https://api-leveltech.squashlevels.com/api/boxes/GetAllBoxInformation";
-const USER_AGENT = "Skwosch-Froesche-Marburg-Homepage/1.0 (+https://rpahl.github.io/skwosch-froesche/)";
+const USER_AGENT = "Skwosch-Froesche-Marburg-Homepage/1.0 (+https://skwosch-froesche.de/)";
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 

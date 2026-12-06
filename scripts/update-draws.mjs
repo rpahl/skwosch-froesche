@@ -7,7 +7,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DATA_DIR = join(ROOT, "data");
 const OUTPUT_PATH = join(DATA_DIR, "boxleague-draws.json");
 const BOXLEAGUE_REPO = "rpahl/boxleague";
-const USER_AGENT = "Skwosch-Froesche-Marburg-Homepage/1.0 (+https://rpahl.github.io/skwosch-froesche/)";
+const USER_AGENT = "Skwosch-Froesche-Marburg-Homepage/1.0 (+https://skwosch-froesche.de/)";
 
 async function githubFile(path) {
   const token = process.env.BOXLEAGUE_TOKEN;
