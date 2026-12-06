@@ -13,6 +13,10 @@ on:
         description: "Optional Monday date for testing, e.g. 2026-12-07"
         type: string
         required: false
+      skip_email:
+        description: "Skip sending the email draft"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -76,7 +80,7 @@ jobs:
           if-no-files-found: error
 
       - name: Send draft to the board
-        if: steps.draft.outputs.found == 'true' && github.event.inputs.dry_run != 'true'
+        if: steps.draft.outputs.found == 'true' && github.event.inputs.dry_run != 'true' && github.event.inputs.skip_email != 'true'
         env:
           MAIL_USERNAME: ${{ secrets.MAIL_USERNAME }}
           MAIL_PASSWORD: ${{ secrets.MAIL_PASSWORD }}
