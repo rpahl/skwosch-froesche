@@ -23,8 +23,8 @@ async function get(path, params) {
   return data;
 }
 
-const account = await get(accountId, { fields: "id,username,account_type" });
-console.log(`Instagram account: @${account.username} (${account.account_type})`);
+const account = await get(accountId, { fields: "id,username" });
+console.log(`Instagram account: @${account.username}`);
 
 const quota = await get(`${accountId}/content_publishing_limit`, { fields: "quota_usage,config" });
 console.log(`Publishing quota: ${JSON.stringify(quota.data?.[0] ?? quota)}`);
