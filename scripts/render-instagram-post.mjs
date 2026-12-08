@@ -27,10 +27,10 @@ function imageData(relativePath) {
 }
 
 function teamFontSize(count, maxLength) {
-  let size = count === 1 ? 42 : count === 2 ? 36 : 30;
-  if (maxLength > 36) size -= 3;
-  if (maxLength > 44) size -= 3;
-  return size;
+  const base = count === 1 ? 42 : count === 2 ? 36 : 30;
+  const availableWidth = 650;
+  const sizeByWidth = Math.floor(availableWidth / Math.max(1, maxLength) / 0.58);
+  return Math.max(21, Math.min(base, sizeByWidth));
 }
 
 function matchesMarkup(post, count, startY, panelHeight, gap) {
@@ -60,8 +60,8 @@ function matchesMarkup(post, count, startY, panelHeight, gap) {
     }
     parts.push(`
       <line x1="300" y1="${y + 28}" x2="300" y2="${y + panelHeight - 28}" stroke="#ffffff" stroke-opacity="0.16" stroke-width="2"/>
-      <text x="338" y="${textY}" font-family="DejaVu Sans, sans-serif" font-size="${fontSize}" font-weight="700" fill="#ffffff">${escapeXml(row.home)}</text>
-      <text x="338" y="${textY + lineGap}" font-family="DejaVu Sans, sans-serif" font-size="${fontSize}" font-weight="700" fill="#ffffff"><tspan fill="#cfe0cb" font-size="${Math.round(fontSize * 0.72)}">vs</tspan><tspan dx="14" fill="#ffffff">${escapeXml(row.away)}</tspan></text>
+      <text x="338" y="${textY}" font-family="DejaVu Sans, sans-serif" font-size="${fontSize}" font-weight="700" fill="#ffffff">${escapeXml(row.home)}<tspan dx="14" fill="#cfe0cb" font-size="${Math.round(fontSize * 0.72)}">vs</tspan></text>
+      <text x="338" y="${textY + lineGap}" font-family="DejaVu Sans, sans-serif" font-size="${fontSize}" font-weight="700" fill="#ffffff">${escapeXml(row.away)}</text>
     </g>`);
   });
 
@@ -122,7 +122,6 @@ async function main() {
 
   <text x="80" y="1006" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="700" fill="#f2b84b">${escapeXml(post.venue)}</text>
   <text x="80" y="1048" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#ffffff">Kommt vorbei und unterstützt unsere Teams!</text>
-  <text x="1000" y="1048" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#cfe0cb">skwosch-froesche.de</text>
 </svg>
 `;
 
