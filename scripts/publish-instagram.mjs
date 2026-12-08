@@ -34,7 +34,8 @@ async function graph(path, options = {}) {
   });
   const data = await response.json();
   if (!response.ok || data.error) {
-    throw new Error(data.error?.message || `Graph API error ${response.status}`);
+    const e = data.error ?? {};
+    throw new Error([e.message || `Graph API error ${response.status}`, e.type && `type=${e.type}`, e.code && `code=${e.code}`, e.error_subcode && `subcode=${e.error_subcode}`, e.fbtrace_id && `trace=${e.fbtrace_id}`].filter(Boolean).join(' | '));
   }
   return data;
 }
