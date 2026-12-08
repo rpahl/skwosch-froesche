@@ -24,13 +24,23 @@ if (registry.posts[post.id]) {
 }
 
 async function graph(path, options = {}) {
+  const method = options.method ?? "GET";
   const url = new URL(`https://graph.facebook.com/${version}/${path}`);
-  const body = new URLSearchParams(options.body ?? {});
-  body.set("access_token", token);
+  const params = new URLSearchParams(options.body ?? {});
+  params.set("access_token", token);
+  for (const [key, value] of Object.entries(options.query ?? {})) {
+    url.searchParams.set(key, value);
+  }
+  let body;
+  if (method === "GET" || method === "HEAD") {
+    for (const [key, value] of params) url.searchParams.set(key, value);
+  } else {
+    body = params;
+  }
   const response = await fetch(url, {
-    method: options.method ?? "GET",
-    headers: body.size ? { "content-type": "application/x-www-form-urlencoded" } : undefined,
-    body: body.size ? body : undefined,
+    method,
+    headers: body ? { "content-type": "application/x-www-form-urlencoded" } : undefined,
+    body,
   });
   const data = await response.json();
   if (!response.ok || data.error) {
@@ -52,7 +62,7 @@ console.log(`Media container created: ${container.id}`);
 let status = "IN_PROGRESS";
 for (let attempt = 0; attempt < 20 && status !== "FINISHED"; attempt += 1) {
   await new Promise((resolve) => setTimeout(resolve, 3000));
-  const result = await graph(container.id, {});
+  const result = await graph(container.id, { query: { fields: "status_code" } });
   status = result.status_code ?? "IN_PROGRESS";
   console.log(`Container status: ${status}`);
   if (status === "ERROR") throw new Error("Instagram media container failed.");
