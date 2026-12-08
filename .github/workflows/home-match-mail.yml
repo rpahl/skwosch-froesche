@@ -42,10 +42,13 @@ jobs:
       - name: Install image tools
         run: sudo apt-get update && sudo apt-get install -y librsvg2-bin imagemagick fonts-dejavu-core
 
+      - name: Refresh league data
+        run: node scripts/update-data.mjs
+
       - name: Create draft
         env:
           MAIL_WEEK_START: ${{ github.event.inputs.week_start }}
-        run: node scripts/prepare-home-match-mail.mjs
+        run: node scripts/prepare-home-match-mail.mjs --skip-age-check
 
       - name: Check whether a draft was created
         id: draft
@@ -92,11 +95,11 @@ jobs:
         run: |
           git config user.name "club-homepage-bot"
           git config user.email "club-homepage-bot@users.noreply.github.com"
-          if git diff --quiet -- data/site.json; then
-            echo "No news update."
+          if git diff --quiet -- data/site.json data/league.json data/boxleague.json; then
+            echo "No news or data update."
             exit 0
           fi
-          git add data/site.json
+          git add data/site.json data/league.json data/boxleague.json
           git commit -m "news: add home match announcement"
           git pull --rebase --autostash
           git push

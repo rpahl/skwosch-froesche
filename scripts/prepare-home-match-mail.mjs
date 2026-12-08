@@ -297,9 +297,11 @@ async function main() {
   const end = isoDate(weekEnd);
 
   const league = JSON.parse(await readFile(join(DATA_DIR, "league.json"), "utf8"));
-  const ageHours = (Date.now() - new Date(league.updatedAt).getTime()) / 3_600_000;
-  if (!Number.isFinite(ageHours) || ageHours > 48) {
-    throw new Error(`league.json ist zu alt (${ageHours.toFixed(1)} Stunden). Bitte zuerst die Daten aktualisieren.`);
+  if (!process.argv.includes("--skip-age-check")) {
+    const ageHours = (Date.now() - new Date(league.updatedAt).getTime()) / 3_600_000;
+    if (!Number.isFinite(ageHours) || ageHours > 48) {
+      throw new Error(`league.json ist zu alt (${ageHours.toFixed(1)} Stunden). Bitte zuerst die Daten aktualisieren.`);
+    }
   }
 
   const seen = new Set();
