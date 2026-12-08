@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T15:40:29.915Z",
+  "updatedAt": "2026-12-08T02:03:49.474Z",
   "source": "https://www.squash-liga.com/hessen/",
   "teams": [
     {
@@ -611,20 +611,6 @@
       "standings": [
         {
           "pos": 1,
-          "team": "Squash Cats 1986 Wallau 3",
-          "played": "3",
-          "won": "3",
-          "drawnUp": "0",
-          "drawnDown": "0",
-          "lost": "0",
-          "points": "9",
-          "matches": "9:3",
-          "sets": "16",
-          "setPoints": "80",
-          "own": false
-        },
-        {
-          "pos": 2,
           "team": "Squash Club Gießen 4",
           "played": "4",
           "won": "3",
@@ -635,6 +621,20 @@
           "matches": "10:6",
           "sets": "8",
           "setPoints": "88",
+          "own": false
+        },
+        {
+          "pos": 2,
+          "team": "Squash Cats 1986 Wallau 3",
+          "played": "4",
+          "won": "3",
+          "drawnUp": "0",
+          "drawnDown": "0",
+          "lost": "1",
+          "points": "9",
+          "matches": "9:7",
+          "sets": "8",
+          "setPoints": "45",
           "own": false
         },
         {
@@ -667,6 +667,20 @@
         },
         {
           "pos": 5,
+          "team": "SC Eschborn 79 1",
+          "played": "4",
+          "won": "1",
+          "drawnUp": "0",
+          "drawnDown": "0",
+          "lost": "3",
+          "points": "3",
+          "matches": "7:9",
+          "sets": "-3",
+          "setPoints": "6",
+          "own": false
+        },
+        {
+          "pos": 6,
           "team": "SC 77 Dreieich 3",
           "played": "4",
           "won": "0",
@@ -677,20 +691,6 @@
           "matches": "5:11",
           "sets": "-19",
           "setPoints": "-149",
-          "own": false
-        },
-        {
-          "pos": 6,
-          "team": "SC Eschborn 79 1",
-          "played": "3",
-          "won": "0",
-          "drawnUp": "0",
-          "drawnDown": "0",
-          "lost": "3",
-          "points": "0",
-          "matches": "3:9",
-          "sets": "-11",
-          "setPoints": "-29",
           "own": false
         }
       ],
