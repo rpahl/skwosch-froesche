@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T17:33:18.650Z",
+  "updatedAt": "2026-12-13T21:42:19.475Z",
   "cycle": {
     "id": "6952:2026-11-15",
     "boxId": "6952",
@@ -113,6 +113,63 @@
           ],
           "byes": [
             "Marc Paulus"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "start": "2026-12-13",
+      "end": "2026-12-26",
+      "boxes": [
+        {
+          "number": "1",
+          "pairs": [
+            [
+              "André Busch",
+              "Ralf Klose"
+            ],
+            [
+              "Maximilian Widemann",
+              "Sascha Christ"
+            ],
+            [
+              "Heiner Wagenfeld",
+              "Tobias Stein"
+            ]
+          ],
+          "byes": []
+        },
+        {
+          "number": "2",
+          "pairs": [
+            [
+              "Edgar Höhne",
+              "Stefanie Gröning"
+            ],
+            [
+              "Marc Paulus",
+              "Stevan Brckalo"
+            ]
+          ],
+          "byes": [
+            "Morten Lars Brandt"
+          ]
+        },
+        {
+          "number": "3",
+          "pairs": [
+            [
+              "Detlev Gerling",
+              "Niklas Werner"
+            ],
+            [
+              "Jörg Dieterich",
+              "Sophie Kauffeld"
+            ]
+          ],
+          "byes": [
+            "Marcel Adler"
           ]
         }
       ]
