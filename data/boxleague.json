@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T08:45:57.290Z",
+  "updatedAt": "2026-12-14T23:45:25.857Z",
   "box": {
     "id": "6952",
     "name": "Skwosch-Frösche Marburg Box Leagues",
@@ -73,24 +73,15 @@
       "standings": [
         {
           "name": "Edgar Höhne",
-          "played": 0,
-          "wins": 0,
+          "played": 1,
+          "wins": 1,
           "losses": 0,
-          "setsWon": 0,
+          "setsWon": 3,
           "setsLost": 0,
-          "points": 0
+          "points": 3
         },
         {
           "name": "Marc Paulus",
-          "played": 0,
-          "wins": 0,
-          "losses": 0,
-          "setsWon": 0,
-          "setsLost": 0,
-          "points": 0
-        },
-        {
-          "name": "Morten Lars Brandt",
           "played": 0,
           "wins": 0,
           "losses": 0,
@@ -115,9 +106,25 @@
           "setsWon": 0,
           "setsLost": 0,
           "points": 0
+        },
+        {
+          "name": "Morten Lars Brandt",
+          "played": 1,
+          "wins": 0,
+          "losses": 1,
+          "setsWon": 0,
+          "setsLost": 3,
+          "points": 0
         }
       ],
-      "matches": []
+      "matches": [
+        {
+          "home": "Edgar Höhne",
+          "away": "Morten Lars Brandt",
+          "homeSets": 3,
+          "awaySets": 0
+        }
+      ]
     },
     {
       "number": "3",

@@ -6,6 +6,30 @@
   },
   "news": [
     {
+      "id": "home-matches-2026-12-14",
+      "category": "home-match",
+      "date": "2026-12-18",
+      "title": "Heimspiel am Freitag, 18.12.2026: Skwosch-Frösche Marburg 2 gegen SC Yellow Dot Maintal 4",
+      "text": "Am Freitag, 18.12.2026, steht ein Heimspiel in der MOVE-Sportwelt an. 19:30 Uhr: Skwosch-Frösche Marburg 2 gegen SC Yellow Dot Maintal 4. Kommt vorbei und unterstützt unser Team!",
+      "url": "#liga",
+      "instagram": {
+        "id": "home-matches-2026-12-14",
+        "headline": "HEIMSPIEL",
+        "dateText": "Freitag, 18.12.2026",
+        "venue": "MOVE-Sportwelt Marburg",
+        "matches": [
+          {
+            "date": "2026-12-18",
+            "dateLabel": "Freitag, 18.12.2026",
+            "time": "19:30",
+            "home": "Skwosch-Frösche Marburg 2",
+            "away": "SC Yellow Dot Maintal 4"
+          }
+        ],
+        "caption": "Heimspiel am Freitag, 18.12.2026\n\n19:30 Uhr: Skwosch-Frösche Marburg 2 gegen SC Yellow Dot Maintal 4.\n\nKommt vorbei und unterstützt unser Team!\n\nAlle Infos und Spielplan: https://skwosch-froesche.de/#liga\n#SkwoschFroesche #Squash #Marburg"
+      }
+    },
+    {
       "id": "home-matches-2026-12-07",
       "date": "2026-12-11",
       "category": "home-match",
