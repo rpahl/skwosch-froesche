@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T23:45:25.857Z",
+  "updatedAt": "2026-12-18T22:00:44.778Z",
   "box": {
     "id": "6952",
     "name": "Skwosch-Frösche Marburg Box Leagues",
@@ -73,21 +73,12 @@
       "standings": [
         {
           "name": "Edgar Höhne",
-          "played": 1,
-          "wins": 1,
+          "played": 2,
+          "wins": 2,
           "losses": 0,
-          "setsWon": 3,
+          "setsWon": 6,
           "setsLost": 0,
-          "points": 3
-        },
-        {
-          "name": "Marc Paulus",
-          "played": 0,
-          "wins": 0,
-          "losses": 0,
-          "setsWon": 0,
-          "setsLost": 0,
-          "points": 0
+          "points": 6
         },
         {
           "name": "Stefanie Gröning",
@@ -108,6 +99,15 @@
           "points": 0
         },
         {
+          "name": "Marc Paulus",
+          "played": 1,
+          "wins": 0,
+          "losses": 1,
+          "setsWon": 0,
+          "setsLost": 3,
+          "points": 0
+        },
+        {
           "name": "Morten Lars Brandt",
           "played": 1,
           "wins": 0,
@@ -121,6 +121,12 @@
         {
           "home": "Edgar Höhne",
           "away": "Morten Lars Brandt",
+          "homeSets": 3,
+          "awaySets": 0
+        },
+        {
+          "home": "Edgar Höhne",
+          "away": "Marc Paulus",
           "homeSets": 3,
           "awaySets": 0
         }
