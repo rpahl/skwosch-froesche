@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T04:30:22.129Z",
+  "updatedAt": "2026-12-19T12:13:59.817Z",
   "source": "https://www.squash-liga.com/hessen/",
   "teams": [
     {
@@ -301,15 +301,15 @@
         {
           "pos": 2,
           "team": "SC Yellow Dot Maintal 4",
-          "played": "5",
+          "played": "6",
           "won": "4",
           "drawnUp": "0",
           "drawnDown": "0",
-          "lost": "1",
+          "lost": "2",
           "points": "12",
-          "matches": "13:7",
-          "sets": "10",
-          "setPoints": "50",
+          "matches": "13:11",
+          "sets": "1",
+          "setPoints": "13",
           "own": false
         },
         {
@@ -371,15 +371,15 @@
         {
           "pos": 7,
           "team": "Skwosch-Frösche Marburg 2",
-          "played": "5",
-          "won": "0",
+          "played": "6",
+          "won": "1",
           "drawnUp": "0",
           "drawnDown": "1",
           "lost": "4",
-          "points": "1",
-          "matches": "5:15",
-          "sets": "-29",
-          "setPoints": "-151",
+          "points": "4",
+          "matches": "9:15",
+          "sets": "-20",
+          "setPoints": "-114",
           "own": true
         }
       ],
@@ -483,14 +483,14 @@
           "away": "SC Yellow Dot Maintal 4",
           "homeUrl": "https://www.squash-liga.com/hessen/bezirksliga-herren-nord/1852/mannschaft.html",
           "awayUrl": "https://www.squash-liga.com/hessen/bezirksliga-herren-nord/2804/mannschaft.html",
-          "homePoints": null,
-          "awayPoints": null,
-          "played": false,
+          "homePoints": 3,
+          "awayPoints": 0,
+          "played": true,
           "status": null,
-          "reportUrl": null,
+          "reportUrl": "https://www.squash-liga.com/hessen/bezirksliga-herren-nord/2026-2027/67709/spielbericht.html",
           "opponent": "SC Yellow Dot Maintal 4",
           "isHome": true,
-          "result": null
+          "result": "won"
         },
         {
           "gameday": 8,
