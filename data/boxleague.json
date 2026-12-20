@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T22:00:44.778Z",
+  "updatedAt": "2026-12-20T21:38:40.079Z",
   "box": {
     "id": "6952",
     "name": "Skwosch-Frösche Marburg Box Leagues",
@@ -136,6 +136,15 @@
       "number": "3",
       "standings": [
         {
+          "name": "Sophie Kauffeld",
+          "played": 1,
+          "wins": 1,
+          "losses": 0,
+          "setsWon": 3,
+          "setsLost": 1,
+          "points": 3
+        },
+        {
           "name": "Detlev Gerling",
           "played": 0,
           "wins": 0,
@@ -154,15 +163,6 @@
           "points": 0
         },
         {
-          "name": "Marcel Adler",
-          "played": 0,
-          "wins": 0,
-          "losses": 0,
-          "setsWon": 0,
-          "setsLost": 0,
-          "points": 0
-        },
-        {
           "name": "Niklas Werner",
           "played": 0,
           "wins": 0,
@@ -172,16 +172,23 @@
           "points": 0
         },
         {
-          "name": "Sophie Kauffeld",
-          "played": 0,
+          "name": "Marcel Adler",
+          "played": 1,
           "wins": 0,
-          "losses": 0,
-          "setsWon": 0,
-          "setsLost": 0,
+          "losses": 1,
+          "setsWon": 1,
+          "setsLost": 3,
           "points": 0
         }
       ],
-      "matches": []
+      "matches": [
+        {
+          "home": "Sophie Kauffeld",
+          "away": "Marcel Adler",
+          "homeSets": 3,
+          "awaySets": 1
+        }
+      ]
     }
   ]
 }

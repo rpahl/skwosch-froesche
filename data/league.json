@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T12:13:59.817Z",
+  "updatedAt": "2026-12-20T21:38:40.079Z",
   "source": "https://www.squash-liga.com/hessen/",
   "teams": [
     {
@@ -54,29 +54,29 @@
         {
           "pos": 4,
           "team": "Town Squash Club Kassel 1",
-          "played": "4",
-          "won": "1",
+          "played": "5",
+          "won": "2",
           "drawnUp": "1",
           "drawnDown": "0",
           "lost": "2",
-          "points": "5",
-          "matches": "7:9",
-          "sets": "-2",
-          "setPoints": "13",
+          "points": "8",
+          "matches": "11:9",
+          "sets": "5",
+          "setPoints": "45",
           "own": false
         },
         {
           "pos": 5,
           "team": "No Let Friedberg 88 1",
-          "played": "4",
+          "played": "5",
           "won": "0",
           "drawnUp": "1",
           "drawnDown": "1",
-          "lost": "2",
+          "lost": "3",
           "points": "3",
-          "matches": "5:11",
-          "sets": "-18",
-          "setPoints": "-64",
+          "matches": "5:15",
+          "sets": "-25",
+          "setPoints": "-96",
           "own": false
         },
         {
